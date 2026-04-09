@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Jude Leongas|Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #002039; 
+            --second-bg-color: #112e42;
+            --main-color: #00eeff; 
+            --text-color: #ededed;
+            --nav-height: 80px;
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            text-decoration: none; border: none; outline: none; scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; height: var(--nav-height);
+            padding: 0 7%; background: rgba(8, 27, 41, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex; justify-content: space-between; align-items: center; z-index: 1000;
+            border-bottom: 1px solid rgba(0, 238, 255, 0.1);
+        }
+
+        #menu-icon {
+            font-size: 28px;
+            color: var(--main-color);
+            cursor: pointer;
+            display: none;
+        }
+
+        .navbar { display: flex; gap: 2.5rem; }
+        .nav-link { font-size: 16px; color: var(--text-color); font-weight: 500; cursor: pointer; transition: .3s; position: relative; }
+        .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 0; background: var(--main-color); transition: .3s; }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+        .nav-link:hover, .nav-link.active { color: var(--main-color); }
+
+        .section {
+            min-height: 100vh;
+            padding: 8rem 7% 5rem;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 0.6s ease-out;
+        }
+        .section.active { display: flex; }
+
+        h2.section-title { font-size: clamp(30px, 8vw, 45px); margin-bottom: 3rem; text-align: center; font-weight: 800; }
+        h2.section-title span { color: var(--main-color); }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- HOME SECTION OPTIMIZATION --- */
+        #home { flex-direction: row; justify-content: space-between; align-items: center; gap: 4rem; }
+        .home-content { flex: 1; text-align: left; }
+        .home-content h1 { font-size: clamp(35px, 8vw, 60px); font-weight: 800; line-height: 1.1; margin: 0.5rem 0; color: #fff; }
+        .home-content h3 { font-size: clamp(18px, 4vw, 24px); }
+        .home-content h3 span { color: var(--main-color); }
+        .home-content p { font-size: clamp(14px, 3vw, 17px); margin: 1.5rem 0 2.5rem; color: #cbd5e1; line-height: 1.6; max-width: 600px; }
+
+        .social-media { display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
+        .social-media a {
+            position: relative;
+            display: inline-flex; justify-content: center; align-items: center;
+            width: 42px; height: 42px; background: transparent;
+            border: 2px solid var(--main-color); border-radius: 50%;
+            font-size: 19px; color: var(--main-color); transition: .5s ease;
+        }
+        .social-media a:hover { background: var(--main-color); color: var(--bg-color); box-shadow: 0 0 15px var(--main-color); transform: translateY(-5px); }
+
+        .btn {
+            display: inline-block; padding: 12px 28px; background: var(--main-color);
+            border-radius: 40px; box-shadow: 0 0 10px var(--main-color);
+            font-size: 16px; color: var(--bg-color); letter-spacing: 1px; font-weight: 700; transition: .5s ease;
+            cursor: pointer;
+        }
+        .btn:hover { box-shadow: 0 0 25px var(--main-color); transform: scale(1.05); }
+
+        .home-img { position: relative; width: clamp(250px, 40vw, 380px); height: clamp(250px, 40vw, 380px); flex-shrink: 0; }
+        .home-img .glowing-box {
+            position: absolute; width: 100%; height: 100%;
+            background: var(--main-color);
+            clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+            display: flex; justify-content: center; align-items: center;
+            animation: float 4s ease-in-out infinite;
+        }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        .home-img img { width: 96%; height: 96%; object-fit: cover; clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); background: var(--bg-color); }
+
+        /* --- SKILLS & CERTS GRID --- */
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; width: 100%; max-width: 1100px; }
+        .skill-card { background: var(--second-bg-color); padding: 2rem 1.5rem; border-radius: 20px; text-align: center; transition: .4s ease; border: 1px solid transparent; }
+        .skill-card:hover { border-color: var(--main-color); transform: translateY(-5px); }
+        .skill-card i { font-size: 40px; color: var(--main-color); margin-bottom: 1.2rem; }
+        .skill-card h3 { margin-bottom: 0.8rem; font-size: 20px; }
+        .skill-card p { font-size: 14px; color: #cbd5e1; line-height: 1.5; }
+
+        .cert-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; width: 100%; max-width: 1200px; }
+        .cert-card { background: var(--second-bg-color); padding: 1.2rem; border-radius: 15px; cursor: pointer; transition: .3s; border: 1px solid rgba(0, 238, 255, 0.1); }
+        .cert-card:hover { transform: scale(1.03); border-color: var(--main-color); }
+        .cert-img-wrapper { width: 100%; aspect-ratio: 4/3; background: #061621; border-radius: 8px; margin-bottom: 1rem; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        .cert-img-wrapper img { width: 100%; height: 100%; object-fit: contain; }
+
+        .contact-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; width: 100%; max-width: 1100px; }
+        .contact-card { 
+            background: var(--second-bg-color); padding: 2.5rem 1.5rem; border-radius: 25px; 
+            text-align: center; transition: .4s; border: 1px solid transparent;
+            color: var(--text-color); display: block;
+        }
+        .contact-card:hover { transform: translateY(-10px); border-color: var(--main-color); }
+        .contact-card i { font-size: 45px; color: var(--main-color); margin-bottom: 1rem; }
+
+        .modal { display: none; position: fixed; z-index: 2000; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); justify-content: center; align-items: center; padding: 20px; }
+        .modal-content img { max-width: 95%; max-height: 85vh; border: 2px solid var(--main-color); border-radius: 5px; }
+        .close-btn { position: absolute; top: 20px; right: 30px; font-size: 40px; color: #fff; cursor: pointer; }
+
+        /* --- RESPONSIVE MEDIA QUERIES --- */
+        @media (max-width: 991px) {
+            header { padding: 0 5%; }
+            .section { padding: 8rem 5% 5rem; }
+        }
+
+        @media (max-width: 768px) {
+            #menu-icon { display: block; }
+            .navbar {
+                position: absolute; top: 100%; left: 0; width: 100%; padding: 1.5rem 5%;
+                background: rgba(8, 27, 41, 0.98); border-top: 1px solid rgba(0, 238, 255, 0.1);
+                display: none; flex-direction: column; gap: 1.5rem; text-align: center;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            }
+            .navbar.active { display: flex; }
+
+            #home { flex-direction: column-reverse; text-align: center; gap: 3rem; padding-top: 9rem; }
+            .home-content { display: flex; flex-direction: column; align-items: center; text-align: center; }
+            .home-content p { text-align: center; margin: 1.5rem auto 2.5rem; width: 100%; }
+            .social-media { justify-content: center; width: 100%; }
+            
+            .home-img { width: 260px; height: 260px; margin-bottom: 1rem; }
+        }
+
+        @media (max-width: 480px) {
+            .section { padding: 7rem 6% 4rem; }
+            .home-img { width: 230px; height: 230px; }
+            .home-content h1 { font-size: 38px; }
+            .cert-container, .skills-grid { grid-template-columns: 1fr; }
+            .btn { width: 100%; max-width: 280px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div style="font-size: 25px; font-weight: 700; color: var(--main-color);">JL</div>
+        <i class="fas fa-bars" id="menu-icon" onclick="toggleMenu()"></i>
+        <nav class="navbar" id="navbar">
+            <span class="nav-link active" onclick="showSection('home', this)">Home</span>
+            <span class="nav-link" onclick="showSection('about', this)">About</span>
+            <span class="nav-link" onclick="showSection('skills', this)">Skills</span>
+            <span class="nav-link" onclick="showSection('experience', this)">Experience</span>
+            <span class="nav-link" onclick="showSection('certs', this)">Certificates</span>
+            <span class="nav-link" onclick="showSection('contact', this)">Contact</span>
+        </nav>
+    </header>
+
+    <section id="home" class="section active">
+        <div class="home-content">
+            <h3>Hello, It's Me</h3>
+            <h1>Jude Leongas</h1>
+            <h3>Aspiring <span>Data Entry Specialist</span></h3>
+            <p>An IT Graduate with practical experience in Government Digital Support and Data Management, dedicated to high-accuracy encoding and reliable technical assistance</p>
+            <div class="social-media">
+                <a href="https://www.linkedin.com/in/jude-leongas-574a152b9" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://profile.indeed.com/p/judel-thxblwf" target="_blank"><i class="fas fa-briefcase"></i></a>
+                <a href="https://www.onlinejobs.ph/jobseekers/info/4690074" target="_blank"><i class="fas fa-laptop-code"></i></a>
+            </div>
+            <a href="Jude__Resume.pdf" download class="btn">Download CV</a>
+        </div>
+        <div class="home-img">
+            <div class="glowing-box"><img src="jude.jpg" alt="Profile"></div>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <h2 class="section-title">About <span>Me</span></h2>
+        <div class="skill-card" style="max-width: 900px; text-align: left;">
+            <p style="line-height: 1.8; font-size: 17px; margin-bottom: 15px;">
+                I am an <strong>IT Graduate</strong> with practical experience as a <strong>Digital Enrollment Trainee</strong> at the <strong>Social Security System (SSS)</strong> Government Office. I have hands-on experience in creating SSS numbers, generating PRN codes, and assisting users with online portals.
+            </p>
+            <p style="line-height: 1.8; font-size: 17px;">
+                I am a reliable professional who follows instructions carefully and focuses on data accuracy. I also have a strong interest in Visual Design & Layouting —and while I am still developing my creative skills, I am always eager to learn and improve. My goal is to provide dependable support and high-quality services.
+            </p> 
+        </div>
+    </section>
+
+    <section id="skills" class="section">
+        <h2 class="section-title">My <span>Expertise</span></h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <i class="fas fa-university"></i>
+                <h3>Gov't Portal Navigation</h3>
+                <p>Experienced in using secure, large-scale web platforms for registration and transaction processing (e.g., SSS).</p>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-search-plus"></i>
+                <h3>Attention to Detail</h3>
+                <p>Ensuring high accuracy in data entry and record-keeping.</p>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-palette"></i>
+                <h3>Visual Design Foundations</h3>
+                <p>Knowledgeable in basic graphic design principles, layouting, and visual aesthetics.</p>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-lightbulb"></i>
+                <h3>Problem-Solving</h3>
+                <p>Efficiently helping users navigate online service issues and portal errors.</p>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-user-shield"></i>
+                <h3>Reliable & Dependable</h3>
+                <p>Committed to following protocols, meeting deadlines, and fulfilling daily task requirements.</p>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-seedling"></i>
+                <h3>Teachable</h3>
+                <p>Quick to learn new software, digital tools, and evolving workflows.</p>
+            </div>
+        </div>
+    </section>
+
+<section id="experience" class="section">
+        <h2 class="section-title">Work <span>Experience</span></h2>
+        <div class="skills-grid" style="grid-template-columns: 1fr; max-width: 800px; margin-bottom: 3rem;">
+            <div class="skill-card" style="text-align: left; padding: 2rem;">
+                <h3 style="color: var(--main-color);">SSS Government Agency</h3>
+                <p style="font-size: 14px; margin-bottom: 10px;">Internship (OJT)</p>
+                <ul style="margin-left: 20px; color: #cbd5e1; line-height: 1.8;">
+                    <li>Data Entry & Records Management</li>
+                    <li>Digital Support / Technical Assistance</li>
+                    <li>Front-End Office Operations</li>
+                </ul>
+            </div>
+        </div>
+        
+        <h3 style="color:var(--main-color); margin-bottom:1.5rem; width:100%; text-align: center;">Internship Highlights & Operations</h3>
+        <div class="cert-container">
+            <div class="cert-card" onclick="openModal('SSS1.jpg')"><div class="cert-img-wrapper"><img src="SSS1.jpg"></div><h4>Technical Operations</h4><p>Assisting a client with their SSS number registration and digital data entry via the official portal.</p></div>
+            <div class="cert-card" onclick="openModal('SSS2.jpg')"><div class="cert-img-wrapper"><img src="SSS2.jpg"></div><h4>Account Management</h4><p>Verifying member accounts and generating Payment Reference Numbers (PRN) for SSS contribution payments</p></div>
+            <div class="cert-card" onclick="openModal('SSS3.jpg')"><div class="cert-img-wrapper"><img src="SSS3.jpg"></div><h4>Internship Completion</h4><p>Receiving our Certificate of Appreciation with the SSS Branch Manager and my Internship Adviser after a successful service completion.</p></div>
+            <div class="cert-card" onclick="openModal('SSS4.jpg')"><div class="cert-img-wrapper"><img src="SSS4.jpg"></div><h4>Training Seminar</h4><p>Attending a Training Seminar on Government Services Standards and Data Privacy.</p></div>
+            <div class="cert-card" onclick="openModal('SSS5.jpg')"><div class="cert-img-wrapper"><img src="SSS5.jpg"></div><h4>Orientation & Safety Briefing</h4><p>Joining the SSS staff orientation and safety briefing for better office management.</p></div>
+        </div>
+    </section>
+    <section id="certs" class="section">
+        <h2 class="section-title">My <span>Credentials</span></h2>
+        <h3 style="color:var(--main-color); margin-bottom:1.5rem; width:100%; text-align: center;">Professional Certifications</h3>
+        <div class="cert-container">
+            <div class="cert-card" onclick="openModal('dict cert1.png')"><div class="cert-img-wrapper"><img src="dict cert1.png"></div><h4>DICT Training</h4><p>Principles of Design</p></div>
+            <div class="cert-card" onclick="openModal('dict cert4.png')"><div class="cert-img-wrapper"><img src="dict cert4.png"></div><h4>DICT Seminar</h4><p>Sustainable Technology Practices</p></div>
+            <div class="cert-card" onclick="openModal('excel cert.png')"><div class="cert-img-wrapper"><img src="excel cert.png"></div><h4>MS Excel</h4><p>Data Specialist</p></div>
+            <div class="cert-card" onclick="openModal('word cert.png')"><div class="cert-img-wrapper"><img src="word cert.png"></div><h4>MS Word</h4><p>Expert</p></div>
+            <div class="cert-card" onclick="openModal('css cert.png')"><div class="cert-img-wrapper"><img src="css cert.png"></div><h4>CSS</h4><p>Web Stylist</p></div>
+        </div>
+        <h3 style="color:var(--main-color); margin: 3rem 0 1.5rem; width:100%; text-align: center;">Experience & Awards</h3>
+        <div class="cert-container">
+            <div class="cert-card" onclick="openModal('cert1.png')"><div class="cert-img-wrapper"><img src="cert1.png"></div><h4>SSS Certification</h4><p>OJT Completion</p></div>
+            <div class="cert-card" onclick="openModal('cert3.png')"><div class="cert-img-wrapper"><img src="cert3.png"></div><h4>SSS Certiface of Appreciation</h4><p>Skills Training</p></div>
+            <div class="cert-card" onclick="openModal('award.png')"><div class="cert-img-wrapper"><img src="award.png"></div><h4>Academic Proficiency</h4><p>Award</p></div>
+        </div>
+    </section>
+
+<section id="contact" class="section">
+        <h2 class="section-title">Contact <span>Me</span></h2>
+        <div class="contact-container">
+            <a href="mailto:judeleongas@gmail.com" class="contact-card">
+                <i class="fas fa-envelope"></i>
+                <h3>Gmail</h3>
+                <p>judeleongas@gmail.com</p>
+            </a>
+
+            <a href="https://wa.me/639563112439" target="_blank" class="contact-card">
+                <i class="fab fa-whatsapp"></i>
+                <h3>WhatsApp</h3>
+                <p>+63 956 311 2439</p>
+            </a>
+
+            <a href="https://t.me/Jude_Leongas" target="_blank" class="contact-card">
+                <i class="fab fa-telegram"></i>
+                <h3>Telegram</h3>
+                <p>@Jude_Leongas</p>
+            </a>
+        </div>
+    </section>
+
+    <div id="certModal" class="modal">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <div class="modal-content"><img id="modalImg" src=""></div>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            const navbar = document.getElementById('navbar');
+            navbar.classList.toggle('active');
+        }
+
+        function showSection(id, btn) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('navbar').classList.remove('active');
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        function openModal(imgSrc) {
+            document.getElementById('modalImg').src = imgSrc;
+            document.getElementById('certModal').style.display = "flex";
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeModal() {
+            document.getElementById('certModal').style.display = "none";
+            document.body.style.overflow = "auto";
+        }
+
+        window.onclick = (e) => { if(e.target.id == 'certModal') closeModal(); }
+    </script>
+</body>
+</html>
